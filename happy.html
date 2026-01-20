@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng sinh nhật Yến Nhi</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  #lockScreen {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    flex-direction: column;
+  }
+
+  #openButton {
+    font-size: 24px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffb199);
+    color: white;
+    transition: 0.3s;
+  }
+
+  #openButton:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #ffb199, #ff758c, #ff7eb3);
+  }
+
+  #birthdayScreen {
+    display: none;
+    position: relative;
+    height: 100vh;
+    background: linear-gradient(270deg, #ff7eb3, #ff758c, #ffb199, #ffd6a5, #caffbf, #9bf6ff);
+    background-size: 1200% 1200%;
+    animation: gradientShift 10s ease infinite;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 {
+    color: white;
+    font-size: 3em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin-top: 20px;
+  }
+
+  /* Khung chứa hình */
+  .photo-wrapper {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 20px;
+  }
+
+  /* Ảnh giữa (to) */
+  .center-photo {
+    width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.8);
+  }
+
+  /* Ảnh 2 bên (nhỏ hơn một chút) */
+  .side-photo {
+    width: 250px;   /* GIẢM KÍCH THƯỚC TẠI ĐÂY */
+    border-radius: 40px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+  }
+
+  /* Trái */
+  #leftPhotos {
+    left: 60px;
+    flex-direction: column;
+  }
+
+  /* Phải */
+  #rightPhotos {
+   right:60px;
+    flex-direction: column;
+  }
+
+  .bokeh {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: float 8s infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-50px) scale(1.2); }
+    100% { transform: translateY(0px) scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <button id="openButton">Open</button>
+</div>
+
+<div id="birthdayScreen">
+  <h1>🎉 Chúc mừng sinh nhật Yến Nhi 🎂</h1>
+
+  <!-- ẢNH TRÁI -->
+  <div id="leftPhotos" class="photo-wrapper">
+    <img class="side-photo" src="https://i.ibb.co/mwsHMgZ/z7291388189448-3d827442760be34cf3c0b4b05e0abc2b.jpg">
+
+<img class="side-photo" src="https://i.ibb.co/4nqMrJgN/z7207844567035-f590bd144c9cdfb73683f3b34f34bdf5.jpg">
+
+  </div>
+
+  <!-- ẢNH GIỮA -->
+  <img class="side-photo"
+     src="https://i.ibb.co/1GsB05S7/z7291421552749-a064a91c572c35f04832765530aa5729.jpg">
+
+  <!-- ẢNH PHẢI -->
+  <div id="rightPhotos" class="photo-wrapper">
+  <img class="side-photo"  src="https://i.ibb.co/fdy6dqFt/z7291388182258-498d595688cc32f5d2ba916bd0d06c98.jpg">
+
+   <img class="side-photo" 
+     src="https://i.ibb.co/kjfvvcT/z7291388193970-4d5090902906093e0715cfd5ea7ba903.jpg">
+
+  </div>
+
+  <canvas id="confetti"></canvas>
+</div>
+
+<script>
+  const openButton = document.getElementById("openButton");
+  const lockScreen = document.getElementById("lockScreen");
+  const birthdayScreen = document.getElementById("birthdayScreen");
+
+  openButton.addEventListener("click", () => {
+    const pass = prompt("🔒 Nhập mật khẩu:");
+    if (pass === "17122007") {
+      lockScreen.style.display = "none";
+      birthdayScreen.style.display = "block";
+      startConfetti();
+      createBokeh();
+    } else {
+      alert("Sai mật khẩu rồi nha 😜");
+    }
+  });
+
+  function createBokeh() {
+    const colors = ["#fff", "#ffccd5", "#caffbf", "#9bf6ff", "#ffd6a5"];
+    for (let i = 0; i < 15; i++) {
+      const b = document.createElement("div");
+      b.className = "bokeh";
+      b.style.width = b.style.height = Math.random() * 60 + 20 + "px";
+      b.style.background = colors[Math.floor(Math.random() * colors.length)];
+      b.style.left = Math.random() * 100 + "%";
+      b.style.top = Math.random() * 100 + "%";
+      b.style.animationDuration = (5 + Math.random() * 10) + "s";
+      birthdayScreen.appendChild(b);
+    }
+  }
+
+  function startConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const confetti = [];
+
+    for (let i = 0; i < 150; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 50,
+        color: `hsl(${Math.random() * 360},100%,70%)`,
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+      });
+      update();
+      requestAnimationFrame(draw);
+    }
+
+    function update() {
+      confetti.forEach(p => {
+        p.y += Math.cos(p.d) + 1 + p.r / 2;
+        p.x += Math.sin(p.d);
+        if (p.y > canvas.height) {
+          p.y = 0;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+    }
+    draw();
+  }
+</script>
+
+</body>
+</html>
